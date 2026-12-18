@@ -1,0 +1,72 @@
+{
+ "name": "Cor na Estrada",
+ "short_name": "Cor na Estrada",
+ "lang": "pt-BR",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "description": "Jogo de viagem em família: passou um veículo da sua cor, o ponto é seu.",
+ "display": "standalone",
+ "background_color": "#35383d",
+ "theme_color": "#00613a",
+ "categories": [
+  "games"
+ ],
+ "orientation": "any",
+ "shortcuts": [
+  {
+   "name": "Nova partida",
+   "url": "./?ir=nova",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Ranking geral",
+   "url": "./?ir=ranking",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "tela-inicio.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Tela inicial"
+  },
+  {
+   "src": "tela-partida.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Partida em andamento"
+  }
+ ],
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-mascara-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

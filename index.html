@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cor na Estrada</title>
+<meta name="description" content="Jogo de viagem em família: passou um veículo da sua cor, o ponto é seu. Grátis, sem cadastro e funciona sem internet.">
+<meta name="theme-color" content="#00613a">
+<meta property="og:type" content="website"><meta property="og:title" content="Cor na Estrada"><meta property="og:description" content="Passou um veículo da sua cor, o ponto é seu. Jogo de viagem em família."><meta property="og:url" content="https://jeangomes89.github.io/cor-na-estrada/"><meta property="og:image" content="https://jeangomes89.github.io/cor-na-estrada/previa.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="jogo.css"><link rel="stylesheet" href="web.css">
+</head><body>
+
+<main id="home" class="tab" hidden>
+<div class="hero">
+<svg viewBox="0 0 800 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7cc4e6"/><stop offset="1" stop-color="#e3f3ee"/></linearGradient></defs>
+<path fill="url(#sk)" d="M0 0h800v330H0z"/><circle cx="640" cy="78" r="40" fill="#fff3b8"/>
+<path fill="#9cc9b4" d="M0 206C90 150 170 160 260 196S440 150 540 168s170 10 260 30v140H0z"/>
+<path fill="#5fa777" d="M0 232c120-34 240-30 380-8s280-26 420-4v110H0z"/><path fill="#3f8a5b" d="M0 250c160-18 300 4 430-2s240-14 370 2v80H0z"/>
+<g fill="#2c6b45"><path d="M96 250c-26-8-22-38-4-44 4-18 34-18 40 0 20 6 22 36-6 44z"/><path d="M700 250c-20-8-18-32-2-36 6-16 30-14 34 2 16 6 16 28-4 34z"/></g><path stroke="#55402c" stroke-width="6" d="M112 236v22M714 238v20"/>
+<path fill="#35383d" d="M0 256h800v80H0z"/><path fill="#c9ccd0" d="M0 256h800v4H0z"/><path stroke="#ffd21f" stroke-width="4" stroke-dasharray="34 24" d="M0 296h800"/>
+<g id="heroB" class="drive b"></g><g id="heroA" class="drive"></g>
+</svg>
+<div class="sign"><h1>Cor na Estrada</h1><p>Passou um veículo da sua cor, o ponto é seu</p></div>
+</div>
+<div class="wrap stack" id="hbody"></div>
+</main>
+
+<main id="setup" hidden>
+<div class="top"><div class="wrap"><button class="bk" data-go="home" aria-label="Voltar ao início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Nova partida</h1></div></div>
+<div class="wrap">
+<section><h2>Quem vai jogar</h2><p>Coloque pelo menos duas pessoas.</p>
+<form id="addf" class="row"><input id="pname" maxlength="18" placeholder="Nome" aria-label="Nome do participante" autocomplete="off" enterkeyhint="done"><button class="go" style="padding-inline:18px">Adicionar</button></form>
+<p id="perr" role="alert" style="color:#ffd21f;margin:8px 0 0" hidden></p>
+<ul id="people"></ul></section>
+<section><h2>Cores no jogo</h2><p id="palinfo"></p><div id="pal"></div></section>
+<section><h2 id="inih"></h2><p id="inip"></p>
+<div class="seg"><button id="m0">Sortear</button><button id="m1">Escolher</button></div></section>
+<section><h2>Cores durante a partida</h2><p id="fixp"></p>
+<div class="seg"><button id="f0">Trocar</button><button id="f1">Fixas</button></div>
+<div class="step" id="stepx" style="margin-top:14px"><button id="less" aria-label="Diminuir">−</button><div><span style="display:block">Trocar a cada</span><output id="xval"></output> <span id="xun"></span></div><button id="more" aria-label="Aumentar">+</button></div></section>
+<section><h2>Nome da viagem</h2><p>Opcional, ajuda a achar o jogo no histórico.</p><input id="trip" maxlength="40" placeholder="Ex.: Férias na praia" aria-label="Nome da viagem" autocomplete="off"></section>
+</div>
+<div class="dock"><div class="wrap"><button id="start" class="go"></button></div></div>
+</main>
+
+<main id="game" hidden>
+<div id="toast" role="status"></div>
+<div class="top"><div class="wrap"><button class="bk" data-go="home" aria-label="Ir para o início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></button><h1 id="gtitle"></h1><span id="gtotal"></span></div></div>
+<ol class="wrap" id="rank" aria-label="Classificação"></ol>
+<div class="wrap lane"><p id="left" aria-live="polite"></p><div id="dash"></div></div>
+<div class="wrap" id="cards"></div>
+<div class="wrap" id="free"></div>
+<div class="dock"><div class="wrap"><button id="undo" class="line">Desfazer</button><button id="redo" class="line">Reiniciar</button><button id="end" class="go">Finalizar partida</button></div></div>
+</main>
+
+<main id="hist" class="tab" hidden>
+<div class="top"><div class="wrap"><h1>Histórico</h1><span id="hcount"></span></div></div>
+<div class="wrap" id="hlist"></div>
+</main>
+
+<main id="geral" class="tab" hidden>
+<div class="top"><div class="wrap"><h1>Ranking geral</h1><span id="rcount"></span></div></div>
+<div class="wrap stack"><div class="seg" id="rseg"><button id="r0">Por vitórias</button><button id="r1">Por pontos</button></div><div id="rlist" class="stack" style="padding:0"></div></div>
+</main>
+
+<main id="mais" class="tab" hidden>
+<div class="top"><div class="wrap"><h1>Mais</h1></div></div>
+<div class="wrap stack"><div class="box menu">
+<button id="help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.200 9a2.900 2.900 0 1 1 4.300 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.01M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/></svg><span>Como jogar</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="vib" role="switch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v16H8zM4.500 9v6M19.500 9v6"/></svg><span>Vibrar ao marcar ponto</span><i class="sw"></i></button>
+<button id="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg><span>Sobre e privacidade</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+</main>
+<nav id="tabs" aria-label="Menu principal" hidden><div class="wrap"><button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Início</button><button data-go="hist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3.500 2M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/></svg>Histórico</button><button data-go="geral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.500c0 3 1 4.500 3.700 5M16 6h3.500c0 3-1 4.500-3.700 5M12 14v4M8.500 20h7"/></svg>Ranking</button><button data-go="mais"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Mais</button></div></nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script src="jogo.js"></script>
+<script src="web.js"></script></body></html>
