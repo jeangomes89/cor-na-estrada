@@ -11,3 +11,7 @@ html{background:#1b1d20}body{width:520px;margin-inline:auto;min-height:100%}
 #nova{position:fixed;z-index:6;left:50%;bottom:88px;transform:translateX(-50%);width:min(460px,calc(100vw - 24px));background:#fff;color:var(--ink);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;font-weight:700;box-shadow:0 6px 24px #0008}
 #nova span{flex:1}#nova button{padding-inline:16px}
 #off{display:flex;align-items:center;gap:10px;padding-inline:4px}#off::before{content:"";width:10px;height:10px;border-radius:50%;background:#8b9096;flex:none}#off.ok::before{background:#4cd07d}
+/* Endereço antigo: aviso de mudança no lugar do convite para instalar */
+#mudou{margin-top:16px}#mudou p{line-height:1.35;margin:6px 0 12px}#mudou b{overflow-wrap:anywhere}
+#mudou a{display:block;text-align:center;text-decoration:none;background:var(--paint);color:var(--ink);font-weight:700;border-radius:12px;padding:13px}
+#faixa,#instalar{display:none}
